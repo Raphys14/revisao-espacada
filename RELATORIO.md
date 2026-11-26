@@ -14,12 +14,13 @@
 
 - TypeScript e compilação Vite concluídos.
 - 23 testes automatizados aprovados. Abrangem regras de revisão, hierarquia, correção, questões, prioridade, backup e integração Sheets simulada, inclusive expiração, conflito e resposta perdida após gravação.
-- Playwright com Edge local aprovou navegação, prévia e confirmação de dois assuntos no mesmo dia, histórico e geração de auditoria em 1440 × 950 e 390 × 844.
+- Playwright com Edge local aprovou navegação, calendário de revisão, prévia e confirmação de dois assuntos no mesmo dia, correção de um lançamento, evolução mensal e auditoria em 1440 × 950 e 390 × 844.
+- Base oficial criada no Drive com acesso restrito ao proprietário. A leitura do esquema e a gravação do mapa inicial foram verificadas separadamente pelo conector Google Drive.
 
 ## Pendências e limites
 
-- Publicação aguarda um repositório GitHub deste projeto com acesso de escrita e GitHub Pages habilitado. O workspace não tinha remoto e o conector não encontrou o repositório correspondente.
-- OAuth, permissões de uma planilha real, gravação de ponta a ponta e acesso do ChatGPT à mesma base aguardam a configuração descrita no README. A verificação automatizada dessas operações usou simulação.
-- A agenda lista as próximas janelas em ordem de abertura. Uma vista de calendário em grade, gráficos históricos avançados de mudança de situação e edição de todos os campos de um lançamento pela interface ficam para evolução.
+- O workflow do GitHub Pages exige um repositório de destino e a origem GitHub Actions habilitada.
+- A gravação pelo aplicativo em uma planilha real depende da configuração e do consentimento OAuth descritos no README. A verificação automatizada da API do aplicativo usou simulação.
+- O calendário mostra as janelas vigentes, inclusive as que abrem em meses futuros. A evolução de domínio é uma reconstrução mensal com os dados disponíveis. A correção de data vincula a atividade à sessão correta e preserva os totais diários registrados.
 - Novas versões das regras e do esquema exigem mudanças documentadas no código. A restauração disponível é aditiva e validada. Não há migração automática entre versões.
 - A comparação e a releitura reduzem conflitos. Google Sheets permite modificações simultâneas no intervalo entre verificação e gravação.
