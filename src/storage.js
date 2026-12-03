@@ -287,7 +287,7 @@ export class GoogleStore {
   #expires=0
   #generation=0
   #saving=false
-  constructor({clientId,apiKey,appId,spreadsheetId='',fetchImpl=globalThis.fetch}={}){
+  constructor({clientId,apiKey,appId,spreadsheetId='',fetchImpl=globalThis.fetch.bind(globalThis)}={}){
     Object.assign(this,{clientId,apiKey,appId,spreadsheetId,fetchImpl})
   }
   get authorized(){return !!this.#token && Date.now()<this.#expires}

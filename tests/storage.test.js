@@ -94,6 +94,18 @@ test('persistência verifica edição externa mesmo sem incremento de versão e 
   const saved=await store.save(base,next)
   assert.equal(saved.CONTEUDOS[0].nome,'Área atualizada');assert.equal(saved.CONTEUDOS[1].nome,'Mecânica respiratória')
 })
+test('o fetch nativo mantém o receptor global ao consultar o Google',async t=>{
+  const {store,restore}=googleMock(empty())
+  const original=globalThis.fetch
+  t.after(()=>{globalThis.fetch=original;restore()})
+  globalThis.fetch=function(...args){
+    assert.equal(this,globalThis)
+    return store.fetchImpl(...args)
+  }
+  const browserStore=new GoogleStore({clientId:'test-client',spreadsheetId:'arquivo'})
+  await browserStore.authorize()
+  assert.deepEqual(await browserStore.load(),validateState(empty()))
+})
 test('um lote aplicado com resposta perdida é reconhecido sem duplicar sessão, registros e auditoria',async t=>{
   const {store,writes,flags,restore}=googleMock(empty());t.after(restore);await store.authorize()
   const base=await store.load(),next=sample()
