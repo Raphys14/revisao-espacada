@@ -16,11 +16,12 @@
 - 24 testes automatizados aprovados. Abrangem regras de revisão, hierarquia, correção, questões, prioridade, backup e integração Sheets simulada, inclusive expiração, conexão nativa no navegador, conflito e resposta perdida após gravação.
 - Playwright com Edge local aprovou navegação, calendário de revisão, prévia e confirmação de dois assuntos no mesmo dia, correção de um lançamento, evolução mensal e auditoria em 1440 × 950 e 390 × 844.
 - Base oficial criada no Drive com acesso restrito ao proprietário. A leitura do esquema e a gravação do mapa inicial foram verificadas separadamente pelo conector Google Drive.
+- Em 03/12/2026, o site publicado autenticou via OAuth em modo de teste, selecionou a base oficial e carregou seu mapa. A gravação do capítulo Mecânica respiratória em Ventilação mecânica foi confirmada pelo site e relida com a respectiva entrada de auditoria pelo conector.
 
 ## Pendências e limites
 
 - Aplicativo publicado no GitHub Pages com implantação via GitHub Actions.
-- A gravação pelo aplicativo em uma planilha real depende da configuração e do consentimento OAuth descritos no README. A verificação automatizada da API do aplicativo usou simulação.
+- A conexão em modo de teste está limitada à conta autorizada. Ao abrir uma nova sessão ou quando o token expirar, o Google pode solicitar nova autorização.
 - O calendário mostra as janelas vigentes, inclusive as que abrem em meses futuros. A evolução de domínio é uma reconstrução mensal com os dados disponíveis. A correção de data vincula a atividade à sessão correta e preserva os totais diários registrados.
 - Novas versões das regras e do esquema exigem mudanças documentadas no código. A restauração disponível é aditiva e validada. Não há migração automática entre versões.
 - A comparação e a releitura reduzem conflitos. Google Sheets permite modificações simultâneas no intervalo entre verificação e gravação.
